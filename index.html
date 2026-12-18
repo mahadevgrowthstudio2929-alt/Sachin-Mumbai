@@ -1,0 +1,368 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090909">
+
+<title>SACHIN MUMBAI | Cricket Analysis</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100svh;
+    background:
+        radial-gradient(circle at 50% 15%, rgba(220,25,35,0.18), transparent 42%),
+        #080808;
+    font-family: 'Inter', sans-serif;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 15px;
+    overflow: hidden;
+}
+
+.card {
+    width: 100%;
+    max-width: 390px;
+    position: relative;
+    overflow: hidden;
+    padding: 27px 22px 19px;
+    border-radius: 23px;
+    background: linear-gradient(155deg, #1c1011, #101010 45%, #090909);
+    border: 1px solid rgba(255,55,65,0.38);
+    box-shadow: 0 0 45px rgba(220,20,35,0.13),
+                inset 0 0 25px rgba(255,255,255,0.015);
+    text-align: center;
+}
+
+.card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 15%;
+    width: 70%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #ff2638, transparent);
+    box-shadow: 0 0 15px #ff2638;
+}
+
+.top-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 13px;
+    border: 1px solid rgba(255,55,65,0.35);
+    border-radius: 30px;
+    background: rgba(255,30,45,0.08);
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: #ff6872;
+    text-transform: uppercase;
+}
+
+.live-dot {
+    width: 7px;
+    height: 7px;
+    background: #ff3446;
+    border-radius: 50%;
+    box-shadow: 0 0 9px #ff3446;
+    animation: blink 1.2s infinite;
+}
+
+@keyframes blink {
+    50% { opacity: 0.35; }
+}
+
+.logo-box {
+    width: 94px;
+    height: 94px;
+    margin: 19px auto 12px;
+    padding: 4px;
+    border-radius: 50%;
+    background: linear-gradient(145deg, #ff4655, #75000b, #ff2638);
+    box-shadow: 0 0 27px rgba(255,35,55,0.3);
+}
+
+.logo-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+    background: #171717;
+}
+
+h1 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(39px, 11vw, 48px);
+    line-height: 0.95;
+    font-weight: 900;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+h1 span {
+    color: #ff3548;
+    text-shadow: 0 0 18px rgba(255,35,55,0.22);
+}
+
+.subtitle {
+    margin-top: 10px;
+    color: #a9a9a9;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+.divider {
+    width: 55px;
+    height: 3px;
+    background: #ff3446;
+    border-radius: 5px;
+    margin: 19px auto;
+    box-shadow: 0 0 12px rgba(255,40,55,0.7);
+}
+
+.section-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    text-align: left;
+    margin-bottom: 12px;
+}
+
+.section-title span {
+    color: #ff3548;
+}
+
+.features {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.feature {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 11px 12px;
+    border-radius: 10px;
+    background: linear-gradient(90deg, rgba(255,40,55,0.09), rgba(255,255,255,0.025));
+    border: 1px solid rgba(255,255,255,0.055);
+    text-align: left;
+}
+
+.check {
+    flex-shrink: 0;
+    width: 21px;
+    height: 21px;
+    border-radius: 6px;
+    display: grid;
+    place-items: center;
+    background: rgba(255,40,55,0.16);
+    color: #ff5261;
+    font-size: 12px;
+    font-weight: 900;
+}
+
+.feature-text {
+    font-size: 11px;
+    font-weight: 700;
+    color: #e8e8e8;
+    letter-spacing: 0.2px;
+}
+
+.feature-text small {
+    display: block;
+    color: #858585;
+    font-size: 9px;
+    font-weight: 500;
+    margin-top: 3px;
+}
+
+.join-btn {
+    width: 100%;
+    height: 53px;
+    margin-top: 20px;
+    border: none;
+    border-radius: 11px;
+    cursor: pointer;
+    color: white;
+    background: linear-gradient(100deg, #a90013, #ff263b, #d00018);
+    box-shadow: 0 6px 23px rgba(255,25,45,0.28);
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    font-weight: 900;
+    letter-spacing: 1.7px;
+    transition: 0.25s;
+}
+
+.join-btn:active {
+    transform: scale(0.97);
+}
+
+.join-btn span {
+    margin-left: 8px;
+    font-size: 17px;
+    vertical-align: -1px;
+}
+
+.join-note {
+    font-size: 9px;
+    color: #777;
+    margin-top: 9px;
+    letter-spacing: 0.5px;
+}
+
+.footer {
+    margin-top: 19px;
+    padding-top: 13px;
+    border-top: 1px solid rgba(255,255,255,0.07);
+    font-size: 9px;
+    color: #777;
+    letter-spacing: 0.5px;
+}
+
+.footer strong {
+    color: #d1d1d1;
+    font-weight: 700;
+}
+
+@media(max-height: 650px) {
+    body {
+        padding: 8px;
+    }
+
+    .card {
+        padding: 17px 19px 13px;
+    }
+
+    .logo-box {
+        width: 70px;
+        height: 70px;
+        margin: 12px auto 9px;
+    }
+
+    .divider {
+        margin: 12px auto;
+    }
+
+    .feature {
+        padding: 8px 10px;
+    }
+
+    .features {
+        gap: 6px;
+    }
+
+    .join-btn {
+        margin-top: 13px;
+        height: 47px;
+    }
+
+    .footer {
+        margin-top: 12px;
+        padding-top: 9px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<main class="card">
+
+    <div class="top-label">
+        <span class="live-dot"></span>
+        CRICKET ANALYSIS COMMUNITY
+    </div>
+
+    <div class="logo-box">
+        <img src="logo.png" alt="Sachin Mumbai Logo">
+    </div>
+
+    <h1>SACHIN <span>MUMBAI</span></h1>
+
+    <p class="subtitle">Cricket Insights • Match Reports</p>
+
+    <div class="divider"></div>
+
+    <h2 class="section-title">
+        WHAT YOU'LL <span>GET</span>
+    </h2>
+
+    <div class="features">
+
+        <div class="feature">
+            <div class="check">✓</div>
+            <div class="feature-text">
+                MATCH ANALYSIS & REPORTS
+                <small>Detailed match insights and observations</small>
+            </div>
+        </div>
+
+        <div class="feature">
+            <div class="check">✓</div>
+            <div class="feature-text">
+                TOSS ANALYSIS
+                <small>Pre-match toss insights and updates</small>
+            </div>
+        </div>
+
+        <div class="feature">
+            <div class="check">✓</div>
+            <div class="feature-text">
+                MATCH WINNER ANALYSIS
+                <small>Team form and match-related insights</small>
+            </div>
+        </div>
+
+        <div class="feature">
+            <div class="check">✓</div>
+            <div class="feature-text">
+                CRICKET UPDATES
+                <small>Reports, observations and latest updates</small>
+            </div>
+        </div>
+
+    </div>
+
+    <button class="join-btn" id="joinBtn">
+        JOIN TELEGRAM CHANNEL <span>➜</span>
+    </button>
+
+    <p class="join-note">
+        Get access to cricket analysis & community updates
+    </p>
+
+    <div class="footer">
+        Ads Managed by <strong>Mahadev Growth Studio</strong>
+    </div>
+
+</main>
+
+<script>
+const telegramLink = "https://t.me/+6hHf_gBMQGhlMzY9";
+
+document.getElementById("joinBtn").addEventListener("click", function() {
+    window.open(telegramLink, "_blank", "noopener,noreferrer");
+});
+</script>
+
+</body>
+</html>
